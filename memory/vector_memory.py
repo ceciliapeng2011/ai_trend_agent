@@ -11,6 +11,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 import config
+from utils.logger import log
 
 # Load model once at import time — ~80 MB, runs on CPU
 _model = SentenceTransformer(config.EMBEDDING_MODEL)
@@ -83,7 +84,7 @@ def add_items(items: list[dict]) -> None:
 
     _save_index(index)
     _save_metadata(metadata)
-    print(f"  [Memory] Stored {len(items)} new items (total: {index.ntotal})")
+    log.info(f"  [Memory] Stored {len(items)} new items (total: {index.ntotal})")
 
 
 def search_similar(text: str, top_k: int = 5) -> list[tuple[dict, float]]:

@@ -7,12 +7,13 @@ from transformers import AutoTokenizer
 
 import config
 from memory.vector_memory import get_recent_items
+from utils.logger import log
 
 # Load model + tokenizer once at import time
-print("  [LLM] Loading Qwen3-8B on", config.LLM_DEVICE, "…")
+log.info(f"  [LLM] Loading Qwen3-8B on {config.LLM_DEVICE} …")
 _tokenizer = AutoTokenizer.from_pretrained(config.LLM_MODEL_PATH)
 _model = OVModelForCausalLM.from_pretrained(config.LLM_MODEL_PATH, device=config.LLM_DEVICE)
-print("  [LLM] Model ready.")
+log.info("  [LLM] Model ready.")
 
 
 def _strip_thinking(text: str) -> str:

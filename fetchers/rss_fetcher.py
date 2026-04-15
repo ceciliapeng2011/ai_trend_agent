@@ -2,11 +2,16 @@
 
 import html
 import re
+import socket
 from datetime import datetime, timezone
 
 import feedparser
 
 from config import RSS_FEEDS, MAX_ITEMS_PER_FEED
+from utils.logger import log, log_error
+
+# Timeout for RSS fetches (seconds) — prevents hanging on slow/unresponsive servers
+_FEED_TIMEOUT = 30
 
 
 def _clean_html(raw: str) -> str:
@@ -56,15 +61,31 @@ def fetch_all_feeds() -> list[dict]:
         category = feed_cfg["category"]
 
         try:
-            feed = feedparser.parse(url)
+            old_timeout = socket.getdefaulttimeout()
+            socket.setdefaulttimeout(_FEED_TIMEOUT)
+            try:
+                feed = feedparser.parse(url)
+            finally:
+                socket.setdefaulttimeout(old_timeout)
             entries = feed.entries[:MAX_ITEMS_PER_FEED]
             for entry in entries:
                 item = _parse_entry(entry, name, category)
                 if item["title"]:  # skip empty titles
                     all_items.append(item)
-            print(f"  [RSS] {name}: fetched {len(entries)} items")
+            if entries:
+                log.info(f"  [RSS] {name}: fetched {len(entries)} items")
+            else:
+                # Build a detailed failure reason
+                bozo_exc = feed.get("bozo_exception")
+                status = feed.get("status", "?")
+                if bozo_exc:
+                    exc_name = type(bozo_exc).__name__
+                    reason = f"HTTP {status} — {exc_name}: {bozo_exc}"
+                else:
+                    reason = f"HTTP {status} — 0 entries returned (feed may be empty or blocked by proxy)"
+                log_error("RSS", name, url, reason)
         except Exception as exc:
-            print(f"  [RSS] {name}: ERROR — {exc}")
+            log_error("RSS", name, url, str(exc))
 
-    print(f"  [RSS] Total items fetched: {len(all_items)}")
+    log.info(f"  [RSS] Total items fetched: {len(all_items)}")
     return all_items

@@ -5,6 +5,7 @@ from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 
 import config
+from utils.logger import log
 
 # SMTP settings per provider — detected from EMAIL_USER domain
 _SMTP_SERVERS = {
@@ -55,4 +56,4 @@ def send_summary_email(html_body: str, item_count: int) -> None:
         server.login(config.EMAIL_USER, config.EMAIL_APP_PASSWORD)
         server.send_message(msg)
 
-    print(f"  [Email] Sent via {smtp_host} to {config.EMAIL_TO}: {subject}")
+    log.info(f"  [Email] Sent via {smtp_host} to {config.EMAIL_TO}: {subject}")
