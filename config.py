@@ -50,6 +50,14 @@ RSS_FEEDS = [
     {"name": "Anthropic Research", "url": "https://www.anthropic.com/research/rss.xml", "category": "lab"},
     # Papers With Code
     {"name": "Papers With Code", "url": "https://paperswithcode.com/latest/rss", "category": "benchmarks"},
+    # Additional research labs, industry blogs, and chip vendors
+    {"name": "Google AI Blog", "url": "https://ai.googleblog.com/feeds/posts/default", "category": "lab"},
+    {"name": "Microsoft Research Blog", "url": "https://www.microsoft.com/en-us/research/feed/", "category": "lab"},
+    {"name": "NVIDIA Developer Blog", "url": "https://developer.nvidia.com/blog/feed/", "category": "chip"},
+    {"name": "Intel Newsroom", "url": "https://newsroom.intel.com/feed/", "category": "chip"},
+    {"name": "AMD News", "url": "https://www.amd.com/en/rss.xml", "category": "chip"},
+    {"name": "GitHub Topics: AI", "url": "https://github.com/topics/ai.atom", "category": "community"},
+    {"name": "Hacker News (AI) via HNRSS", "url": "https://hnrss.org/newest?q=AI", "category": "community"},
 ]
 
 # --- Novelty Detection ---
