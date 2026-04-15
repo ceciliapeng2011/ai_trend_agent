@@ -1,0 +1,7 @@
+openvino==2026.1.0
+optimum-intel[openvino]
+sentence-transformers
+detect-secrets>=1.4.0
+faiss-cpu
+numpy
+python-dotenv

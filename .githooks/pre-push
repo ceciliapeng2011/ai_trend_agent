@@ -1,0 +1,17 @@
+#!/bin/sh
+# Pre-push hook: scan repository for secrets using gitleaks
+# If gitleaks is not installed, the hook will warn but not block the push.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks not found. Install gitleaks to enable pre-push secret scanning: https://github.com/zricethezav/gitleaks"
+  exit 0
+fi
+
+# Run gitleaks and fail the push if any leaks are detected
+gitleaks detect --source . --report-path .gitleaks-report.json --exit-code 1
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo "Secret(s) detected by gitleaks — push aborted. See .gitleaks-report.json"
+  exit $rc
+fi
+
+exit 0
