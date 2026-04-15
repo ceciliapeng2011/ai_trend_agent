@@ -2,3 +2,6 @@
 .venv
 *.faiss
 *.json
+data/*
+logs/*
+__pycache__
